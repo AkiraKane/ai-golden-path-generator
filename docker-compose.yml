@@ -1,0 +1,21 @@
+version: "3.8"
+
+services:
+  golden-path:
+    build: .
+    environment:
+      - OLLAMA_URL=${OLLAMA_URL:-http://localhost:11434}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+    volumes:
+      - ./output:/app/output
+    command: ["generate", "--help"]
+
+  ollama:
+    image: ollama/ollama:latest
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+
+volumes:
+  ollama_data:
